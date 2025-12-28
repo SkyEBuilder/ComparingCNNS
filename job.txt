@@ -1,0 +1,22 @@
+图像分类任务
+选取 CIFAR-10/ImageNet 的子集为分类数据集，分别构建经典 CNN（如 LeNet-5、AlexNet）与轻量化 CNN（如 MobileNetV2、ShuffleNet），对比其在分类精度、参数量、推理速度上的表现，分析深度、宽度、分组卷积等设计对分类任务的影响；（选做）同时尝试引入 Transformer-based 分类模型（如 ViT）作为参照， 验证CNN 的局部特征提取优势与 Transformer 全局建模能力的差异。
+
+2. 图像分割任务
+
+选取 PASCAL VOC/COCO 的子集为数据集，或采用之前用过的皮肤病的数据集，分别实现 FCN（全卷积网络）与 U-Net 两类经典分割模型，对比 FCN 的转置卷积上采样与 U-Net 的跳跃连接融合策略对分割精度（如 mIoU）的影响，分析编码器 - 解码器结构在语义分割中的作用。实验过程中统一控制数据集、训练超参数（学习率、批量大小），通过可视化特征图、混淆矩阵、分割掩码等方式，量化分析不同 CNN 方法在特征提取、细节保留、类别区分上的优劣。
+
+FCN和U-Net的论文地址：
+
+https://arxiv.org/abs/1411.4038
+
+https://arxiv.org/abs/1505.04597
+
+FCN 代码地址：
+
+https://github.com/pytorch/vision/tree/main/references/segmentation（PyTorch 官方示例 FCN：集成于 torchvision，含 FCN-ResNet50 实现，可直接调用）
+
+U-Net代码地址：
+
+https://github.com/mrgloom/awesome-semantic-segmentation#u-net（官方整理语义分割论文及代码，含经典 U-Net PyTorch 实现，适配医学影像分割如 Cell 数据集）
+
+https://github.com/usuyama/pytorch-unet（简洁版 U-Net，带数据加载和训练代码，可直接用于医学图像分割）

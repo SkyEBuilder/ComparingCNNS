@@ -1,0 +1,30 @@
+# Bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environment
+.env
+.venv
+env/
+venv/
+ENV/
+
+# Data and Models (Large files)
+datasets/
+models/*.pth
+models/*.pt
+
+# Experiment results
+experiments/segmentation/visualizations/
+experiments/segmentation/metrics_*.json
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
